@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ef6c21" />
+    <title>Pampa Mayorista</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a class="brand" href="#" aria-label="Pampa Mayorista, inicio">
+          <span class="brand-mark">PM</span>
+          <span>
+            <strong>PAMPA</strong>
+            <small>MAYORISTA</small>
+          </span>
+        </a>
+        <nav class="desktop-nav" aria-label="Navegacion principal">
+          <a class="active" href="#productos">Productos</a>
+          <a href="#categorias">Categorias</a>
+          <a href="#nosotros">Nosotros</a>
+        </nav>
+        <button class="cart-button" id="cartButton" type="button" aria-label="Abrir pedido">
+          <span class="cart-icon" aria-hidden="true">🛒</span>
+          <span>Mi pedido</span>
+          <b id="cartCount">0</b>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="container hero-inner">
+          <div class="hero-copy">
+            <span class="eyebrow">Distribucion para comercios</span>
+            <h1>Todo para tu negocio,<br><em>en un solo pedido.</em></h1>
+            <p>Alimentos, bebidas y esenciales de limpieza con atencion directa y entrega coordinada por WhatsApp.</p>
+            <a class="hero-action" href="#productos">Ver productos <span>↓</span></a>
+          </div>
+          <div class="hero-art" aria-label="Productos de supermercado">
+            <div class="hero-orbit orbit-one"></div>
+            <div class="hero-orbit orbit-two"></div>
+            <div class="basket">
+              <span class="item item-one">🥤</span>
+              <span class="item item-two">🥫</span>
+              <span class="item item-three">🍪</span>
+              <span class="item item-four">🧃</span>
+              <span class="basket-body"></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="categories" id="categorias">
+        <div class="container">
+          <div class="section-heading">
+            <div>
+              <span class="eyebrow orange">Nuestras categorias</span>
+              <h2>Encontrá lo que necesitás</h2>
+            </div>
+            <div class="category-pills" id="categoryPills"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="products" id="productos">
+        <div class="container">
+          <div class="product-grid" id="productGrid"></div>
+        </div>
+      </section>
+
+      <section class="about" id="nosotros">
+        <div class="container about-inner">
+          <div>
+            <span class="eyebrow orange">Simple y directo</span>
+            <h2>Armá tu pedido y coordinamos por WhatsApp</h2>
+          </div>
+          <div class="steps">
+            <article><b>1</b><span>Elegí tus productos</span></article>
+            <article><b>2</b><span>Revisá tu pedido</span></article>
+            <article><b>3</b><span>Envialo por WhatsApp</span></article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
+      <div class="drawer-header">
+        <div>
+          <span class="eyebrow orange">Tu pedido</span>
+          <h2>Mi carrito</h2>
+        </div>
+        <button id="closeCart" type="button" aria-label="Cerrar carrito">×</button>
+      </div>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="drawer-footer">
+        <div class="cart-total"><span>Total estimado</span><strong id="cartTotal">$0</strong></div>
+        <button class="whatsapp-button" id="checkoutButton" type="button">
+          <span aria-hidden="true">●</span> Enviar pedido por WhatsApp
+        </button>
+      </div>
+    </aside>
+    <div class="overlay" id="overlay"></div>
+
+    <a class="floating-whatsapp" href="https://wa.me/12232240100" target="_blank" rel="noopener" aria-label="Abrir WhatsApp">◉</a>
+    <script src="./app.js"></script>
+  </body>
+</html>

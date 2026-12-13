@@ -1,0 +1,194 @@
+:root {
+  --orange: #ef6c21;
+  --orange-dark: #d95012;
+  --cream: #fff8ef;
+  --ink: #19212c;
+  --muted: #69727d;
+  --line: #e9e6e0;
+  --green: #25d366;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: "DM Sans", sans-serif;
+  color: var(--ink);
+  background: #fff;
+}
+button, input { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+.container { width: min(1180px, calc(100% - 48px)); margin-inline: auto; }
+
+.topbar {
+  height: 82px;
+  background: #fff;
+  border-bottom: 1px solid rgba(25,33,44,.07);
+  position: relative;
+  z-index: 20;
+}
+.topbar-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--ink); text-decoration: none; }
+.brand-mark {
+  width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--orange); color: #fff; font: 800 15px "Montserrat", sans-serif;
+  border: 4px solid #ffd8bf;
+}
+.brand strong, .brand small { display: block; line-height: 1; }
+.brand strong { font: 800 19px "Montserrat", sans-serif; letter-spacing: .8px; }
+.brand small { margin-top: 5px; color: var(--orange); font-size: 9px; font-weight: 800; letter-spacing: 3px; }
+.desktop-nav { display: flex; align-items: center; gap: 34px; margin-left: auto; margin-right: 42px; }
+.desktop-nav a { color: #4b535d; text-decoration: none; font-weight: 600; font-size: 14px; }
+.desktop-nav a.active, .desktop-nav a:hover { color: var(--orange); }
+.cart-button {
+  height: 46px; display: flex; align-items: center; gap: 9px; border: 0; border-radius: 8px;
+  background: var(--ink); color: #fff; padding: 0 10px 0 14px; font-weight: 700; cursor: pointer;
+}
+.cart-button b { min-width: 26px; height: 26px; display: grid; place-items: center; border-radius: 6px; background: var(--orange); }
+
+.hero { height: 490px; background: var(--cream); overflow: hidden; }
+.hero-inner { height: 100%; display: grid; grid-template-columns: 52% 48%; align-items: center; position: relative; }
+.hero-copy { position: relative; z-index: 2; }
+.eyebrow { color: var(--orange); text-transform: uppercase; font-size: 11px; font-weight: 800; letter-spacing: 2.2px; }
+.eyebrow.orange { display: block; margin-bottom: 10px; }
+.hero h1 {
+  margin: 14px 0 18px; font: 800 54px/1.06 "Montserrat", sans-serif; letter-spacing: -2.5px;
+}
+.hero h1 em { color: var(--orange); font-style: normal; }
+.hero-copy p { max-width: 500px; margin: 0 0 28px; color: #66707a; font-size: 17px; line-height: 1.6; }
+.hero-action {
+  display: inline-flex; align-items: center; gap: 24px; background: var(--orange); color: #fff;
+  text-decoration: none; height: 52px; padding: 0 18px 0 22px; border-radius: 8px; font-weight: 800;
+  box-shadow: 0 12px 24px rgba(239,108,33,.18);
+}
+.hero-action span { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.18); }
+.hero-art { height: 100%; position: relative; }
+.hero-orbit { position: absolute; border-radius: 50%; border: 1px solid rgba(239,108,33,.14); }
+.orbit-one { width: 430px; height: 430px; right: -20px; top: 34px; }
+.orbit-two { width: 330px; height: 330px; right: 30px; top: 84px; background: rgba(239,108,33,.06); }
+.basket { position: absolute; width: 330px; height: 260px; right: 40px; top: 130px; }
+.basket-body {
+  position: absolute; left: 20px; bottom: 0; width: 290px; height: 125px; border-radius: 12px 12px 50px 50px;
+  background: repeating-linear-gradient(90deg, #ed9d47 0 8px, #f8c57f 8px 15px);
+  border: 9px solid #da7b2d; box-shadow: 0 20px 35px rgba(109,62,25,.13);
+}
+.item { position: absolute; z-index: 2; filter: drop-shadow(0 12px 12px rgba(73,47,24,.14)); }
+.item-one { font-size: 88px; left: 42px; top: 38px; transform: rotate(-8deg); }
+.item-two { font-size: 82px; left: 128px; top: 18px; }
+.item-three { font-size: 72px; right: 35px; top: 48px; transform: rotate(8deg); }
+.item-four { font-size: 68px; right: 92px; top: -20px; }
+
+.categories { padding: 62px 0 24px; }
+.section-heading { display: flex; align-items: end; justify-content: space-between; }
+.section-heading h2, .about h2 { margin: 0; font: 800 30px "Montserrat", sans-serif; letter-spacing: -1px; }
+.category-pills { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+.pill {
+  border: 1px solid var(--line); background: #fff; color: #66707a; border-radius: 999px;
+  height: 38px; padding: 0 15px; cursor: pointer; font-weight: 700; font-size: 13px;
+}
+.pill.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+
+.products { padding: 22px 0 80px; }
+.product-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.product-card {
+  min-width: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden;
+  background: #fff; transition: transform .2s, box-shadow .2s;
+}
+.product-card:hover { transform: translateY(-4px); box-shadow: 0 16px 35px rgba(25,33,44,.08); }
+.product-image {
+  height: 178px; display: grid; place-items: center; background: #f7f5f1;
+  font-size: 72px; position: relative;
+}
+.product-image span { filter: drop-shadow(0 10px 10px rgba(25,33,44,.12)); }
+.product-card:nth-child(4n+2) .product-image { background: #fdf3e9; }
+.product-card:nth-child(4n+3) .product-image { background: #edf5ef; }
+.product-card:nth-child(4n+4) .product-image { background: #edf2f8; }
+.product-tag { position: absolute; left: 12px; top: 12px; background: #fff; border-radius: 999px; padding: 6px 9px; font-size: 10px; font-weight: 800; color: var(--orange); }
+.product-info { padding: 16px; }
+.product-info h3 { height: 42px; margin: 0 0 10px; font-size: 15px; line-height: 1.35; }
+.product-meta { display: flex; align-items: end; justify-content: space-between; }
+.price strong { display: block; font: 800 20px "Montserrat", sans-serif; }
+.price small { color: var(--muted); font-size: 11px; }
+.add-button {
+  width: 40px; height: 40px; border: 0; border-radius: 8px; background: var(--orange); color: #fff;
+  font-size: 24px; line-height: 1; cursor: pointer;
+}
+
+.about { background: var(--ink); color: #fff; padding: 56px 0; }
+.about-inner { display: grid; grid-template-columns: 45% 55%; align-items: center; }
+.about h2 { max-width: 440px; line-height: 1.18; }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.steps article { min-height: 110px; border: 1px solid rgba(255,255,255,.12); border-radius: 10px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; }
+.steps b { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--orange); }
+.steps span { color: #dfe4e8; font-size: 13px; font-weight: 700; }
+
+.cart-drawer {
+  position: fixed; z-index: 50; top: 0; right: 0; width: min(430px, 100%); height: 100vh;
+  background: #fff; transform: translateX(100%); transition: transform .28s ease;
+  display: grid; grid-template-rows: auto 1fr auto; box-shadow: -20px 0 50px rgba(25,33,44,.12);
+}
+.cart-drawer.open { transform: translateX(0); }
+.overlay { position: fixed; z-index: 45; inset: 0; background: rgba(25,33,44,.38); opacity: 0; pointer-events: none; transition: opacity .28s; }
+.overlay.open { opacity: 1; pointer-events: auto; }
+.drawer-header { height: 110px; padding: 24px 28px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); }
+.drawer-header h2 { margin: 0; font: 800 26px "Montserrat", sans-serif; }
+.drawer-header button { border: 0; background: #f4f4f1; width: 38px; height: 38px; border-radius: 50%; font-size: 26px; cursor: pointer; }
+.cart-items { overflow: auto; padding: 10px 28px; }
+.empty-cart { height: 100%; display: grid; place-content: center; text-align: center; color: var(--muted); }
+.empty-cart span { font-size: 48px; }
+.cart-item { display: grid; grid-template-columns: 62px 1fr auto; gap: 12px; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.cart-thumb { width: 62px; height: 62px; display: grid; place-items: center; border-radius: 8px; background: #f7f5f1; font-size: 32px; }
+.cart-item h3 { margin: 0 0 5px; font-size: 13px; }
+.cart-item strong { color: var(--orange); font-size: 14px; }
+.quantity { display: flex; align-items: center; gap: 8px; }
+.quantity button { width: 28px; height: 28px; border: 1px solid var(--line); border-radius: 6px; background: #fff; cursor: pointer; }
+.drawer-footer { padding: 20px 28px 28px; border-top: 1px solid var(--line); }
+.cart-total { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.cart-total span { color: var(--muted); }
+.cart-total strong { font: 800 23px "Montserrat", sans-serif; }
+.whatsapp-button { width: 100%; height: 54px; border: 0; border-radius: 8px; background: var(--green); color: #fff; font-weight: 800; cursor: pointer; }
+.whatsapp-button span { font-size: 11px; margin-right: 7px; }
+.floating-whatsapp {
+  position: fixed; z-index: 30; right: 24px; bottom: 24px; width: 58px; height: 58px;
+  border-radius: 50%; display: grid; place-items: center; background: var(--green); color: #fff;
+  text-decoration: none; font-size: 22px; box-shadow: 0 10px 28px rgba(37,211,102,.35);
+}
+
+@media (max-width: 900px) {
+  .container { width: min(100% - 32px, 680px); }
+  .desktop-nav { display: none; }
+  .hero { height: 590px; }
+  .hero-inner { grid-template-columns: 1fr; }
+  .hero-copy { padding-top: 44px; align-self: start; }
+  .hero h1 { font-size: 42px; }
+  .hero-art { position: absolute; right: -90px; bottom: -65px; width: 420px; height: 360px; opacity: .65; }
+  .product-grid { grid-template-columns: repeat(2, 1fr); }
+  .section-heading { align-items: start; gap: 18px; flex-direction: column; }
+  .category-pills { justify-content: flex-start; }
+  .about-inner { grid-template-columns: 1fr; gap: 30px; }
+}
+
+@media (max-width: 520px) {
+  .topbar { height: 70px; }
+  .brand-mark { width: 42px; height: 42px; }
+  .brand strong { font-size: 16px; }
+  .cart-button span:not(.cart-icon) { display: none; }
+  .cart-button { height: 42px; }
+  .hero { height: 530px; }
+  .hero h1 { font-size: 34px; letter-spacing: -1.5px; }
+  .hero-copy p { font-size: 15px; max-width: 90%; }
+  .hero-art { right: -145px; bottom: -100px; }
+  .categories { padding-top: 42px; }
+  .section-heading h2, .about h2 { font-size: 24px; }
+  .category-pills { width: 100%; flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; }
+  .pill { flex: 0 0 auto; }
+  .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .product-image { height: 145px; font-size: 58px; }
+  .product-info { padding: 12px; }
+  .product-info h3 { height: 48px; font-size: 13px; }
+  .price strong { font-size: 17px; }
+  .add-button { width: 36px; height: 36px; }
+  .steps { grid-template-columns: 1fr; }
+  .steps article { min-height: 82px; }
+  .floating-whatsapp { right: 16px; bottom: 16px; }
+}
